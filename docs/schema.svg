@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="676" viewBox="0 0 1040 676" font-family="Arial,sans-serif" font-size="17" fill="#172b23">
+<title>Тропа. Связи в PostgreSQL</title>
+<rect width="1040" height="676" rx="22" fill="#f3f7f4"/>
+<text x="40" y="50" font-size="29" font-weight="bold">Тропа / PostgreSQL</text>
+<text x="1000" y="48" text-anchor="end" fill="#456257">PK — первичный ключ · FK — внешний ключ · UQ — уникальное поле</text>
+<g transform="translate(40 84)">
+<rect width="380" height="223" rx="14" fill="white" stroke="#cfddd6"/>
+<path d="M0 50V14Q0 0 14 0H366Q380 0 380 14V50Z" fill="#11583f"/>
+<text x="20" y="33" fill="white" font-size="22" font-weight="bold">users</text>
+<g transform="translate(20 78)"><text font-weight="bold">id</text><text x="157" fill="#586b61">serial</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">PK</text></g>
+<g transform="translate(20 109)"><text font-weight="bold">name</text><text x="157" fill="#586b61">varchar(50)</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 140)"><text font-weight="bold">email</text><text x="157" fill="#586b61">varchar(254)</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">UQ</text></g>
+<g transform="translate(20 171)"><text font-weight="bold">passwordHash</text><text x="157" fill="#586b61">text</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 202)"><text font-weight="bold">bio</text><text x="157" fill="#586b61">text</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+</g>
+<g transform="translate(620 84)">
+<rect width="380" height="316" rx="14" fill="white" stroke="#cfddd6"/>
+<path d="M0 50V14Q0 0 14 0H366Q380 0 380 14V50Z" fill="#11583f"/>
+<text x="20" y="33" fill="white" font-size="22" font-weight="bold">articles</text>
+<g transform="translate(20 78)"><text font-weight="bold">id</text><text x="157" fill="#586b61">serial</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">PK</text></g>
+<g transform="translate(20 109)"><text font-weight="bold">title</text><text x="157" fill="#586b61">varchar(120)</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 140)"><text font-weight="bold">category</text><text x="157" fill="#586b61">varchar(32)</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 171)"><text font-weight="bold">body</text><text x="157" fill="#586b61">text</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 202)"><text font-weight="bold">cover</text><text x="157" fill="#586b61">text</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+<g transform="translate(20 233)"><text font-weight="bold">authorId</text><text x="157" fill="#586b61">integer</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">FK</text></g>
+<g transform="translate(20 264)"><text font-weight="bold">featured</text><text x="157" fill="#586b61">integer</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">UQ</text></g>
+<g transform="translate(20 295)"><text font-weight="bold">createdAt</text><text x="157" fill="#586b61">timestamptz</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+</g>
+<g transform="translate(40 448)">
+<rect width="380" height="161" rx="14" fill="white" stroke="#cfddd6"/>
+<path d="M0 50V14Q0 0 14 0H366Q380 0 380 14V50Z" fill="#11583f"/>
+<text x="20" y="33" fill="white" font-size="22" font-weight="bold">sessions</text>
+<g transform="translate(20 78)"><text font-weight="bold">id</text><text x="157" fill="#586b61">uuid</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">PK</text></g>
+<g transform="translate(20 109)"><text font-weight="bold">userId</text><text x="157" fill="#586b61">integer</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">FK</text></g>
+<g transform="translate(20 140)"><text font-weight="bold">expiresAt</text><text x="157" fill="#586b61">timestamptz</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold"></text></g>
+</g>
+<g transform="translate(620 448)">
+<rect width="380" height="130" rx="14" fill="white" stroke="#cfddd6"/>
+<path d="M0 50V14Q0 0 14 0H366Q380 0 380 14V50Z" fill="#11583f"/>
+<text x="20" y="33" fill="white" font-size="22" font-weight="bold">favorites</text>
+<g transform="translate(20 78)"><text font-weight="bold">userId</text><text x="157" fill="#586b61">integer</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">PK, FK</text></g>
+<g transform="translate(20 109)"><text font-weight="bold">articleId</text><text x="157" fill="#586b61">integer</text><text x="343" text-anchor="end" fill="#a24b12" font-weight="bold">PK, FK</text></g>
+</g>
+<path d="M420 156H546V311H620 M420 200H488V520H620 M232 307V448 M813 400V421H1018V551H1000" stroke="#26795e" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+<g fill="#17674b" font-size="19" font-weight="bold">
+<text x="430" y="148">1</text><text x="593" y="303">N</text>
+<text x="430" y="192">1</text><text x="593" y="512">N</text>
+<text x="244" y="330">1</text><text x="244" y="440">N</text>
+<text x="826" y="417">1</text><text x="1002" y="575">N</text>
+</g>
+<text x="620" y="622" fill="#456257">Одна закладка на пару «читатель — статья».</text>
+</svg>
