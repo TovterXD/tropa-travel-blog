@@ -1,0 +1,55 @@
+{
+  "name": "tropa",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "migrate": "node server/db/migrate.js",
+    "seed": "node server/db/seed.js",
+    "dev": "concurrently -k \"node --watch server/start.js\" \"vite\"",
+    "build": "vite build",
+    "start": "node server/start.js",
+    "demo": "npm run setup && npm run build && node scripts/demo.js",
+    "test": "node --test tests/api.test.js",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@tanstack/react-query": "^5.108.9",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "lucide-react": "^1.95.0",
+    "multer": "^2.5.0",
+    "pg": "^8.23.1",
+    "pg-hstore": "^2.3.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "sequelize": "^6.37.8",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitejs/plugin-react": "^5.2.0",
+    "concurrently": "^10.1.0",
+    "embedded-postgres": "^17.12.0-beta.19",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "supertest": "^7.3.2",
+    "vite": "^7.3.8"
+  }
+}
