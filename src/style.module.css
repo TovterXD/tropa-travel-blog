@@ -223,7 +223,7 @@ h2 {
   inset: 0;
   height: 100%;
   z-index: -2;
-  object-position: center 40%;
+  object-position: center 35%;
 }
 .hero:after {
   content: '';
@@ -406,6 +406,7 @@ h2 {
   background: #fffffff5;
 }
 .photo span {
+  box-shadow: 0 1px 5px #1112;
   position: absolute;
   left: 16px;
   top: 17px;

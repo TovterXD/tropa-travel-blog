@@ -1,6 +1,5 @@
 import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Bookmark, ArrowLeft, TriangleAlert } from 'lucide-react'
-import { useState } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { api, cache } from './api'
 import s from './style.module.css'
@@ -44,7 +43,6 @@ export function Meta({ item }) {
 export function Save({ item, user }) {
   const nav = useNavigate(),
     loc = useLocation()
-  const [busy, setBusy] = useState(false)
   const change = useMutation({
     mutationFn: () => api('/articles/' + item.id + '/favorite', item.saved ? 'DELETE' : 'PUT'),
     onSuccess: () => cache.invalidateQueries({ queryKey: ['articles'] }),
@@ -57,17 +55,10 @@ export function Save({ item, user }) {
         aria-label={label}
         title={label}
         aria-pressed={item.saved}
-        disabled={busy}
-        onClick={async () => {
+        disabled={change.isPending}
+        onClick={() => {
           if (!user) return nav('/login', { state: { next: loc.pathname + loc.search } })
-          setBusy(true)
-          try {
-            await change.mutateAsync()
-          } catch {
-            /* Ошибку выводим рядом с кнопкой. */
-          } finally {
-            setBusy(false)
-          }
+          change.mutate()
         }}
       >
         <Bookmark size={20} fill={item.saved ? 'currentColor' : 'none'} />

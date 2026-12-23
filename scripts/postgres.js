@@ -21,10 +21,12 @@ export async function startDatabase(url, folder) {
     ],
     postgresFlags: ['-h', '127.0.0.1'],
     onLog: (message) => {
-      if (/FATAL|ERROR/.test(message)) console.error(message)
+      if (/FATAL/.test(message)) console.error(message)
     },
   })
   if (!existsSync(resolve(databaseDir, 'PG_VERSION'))) await pg.initialise()
-  await pg.start()
+  await pg.start().catch(() => {
+    throw new Error('Не удалось запустить PostgreSQL. Проверьте, свободен ли порт ' + port)
+  })
   return pg
 }
