@@ -69,7 +69,7 @@ Vite откроет фронтенд на [127.0.0.1:5173](http://127.0.0.1:5173
 
 Пример поиска — `GET /articles?q=Киото&category=Города&page=1&sort=new`. Параметр `scope` принимает `mine`, `saved` или `featured`. Для загрузки обложки отправьте `multipart/form-data` с полями `title`, `body`, `category` и файлом `image`.
 
-- `npm test` запускает 5 интеграционных тестов в отдельном PostgreSQL на порту 15433.
+- `npm test` запускает 5 интеграционных тeстов в отдельном PostgreSQL на порту 15433.
 - `npm run lint` проверяет код, `npm run format` запускает Prettier.
 - Для проверки через Postman запустите демо и импортируйте [коллекцию](docs/tropa.postman_collection.json). Выполните Run collection по порядку с включёнными cookies. В коллекции 24 запроса. Она создаёт двух пользователей и удаляет тестовую статью.
 
